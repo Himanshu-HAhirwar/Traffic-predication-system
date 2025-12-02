@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Traffic Prediction Result</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f5f6fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h1 {
+      color: #2b6cb0;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .status {
+      font-size: 20px;
+      font-weight: 500;
+      margin: 10px 0 30px;
+    }
+
+    .low {
+      color: #38a169;
+    }
+    .moderate {
+      color: #d69e2e;
+    }
+    .high {
+      color: #e53e3e;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      margin: 20px 0;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .btn {
+      background-color: #2b6cb0;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      margin-top: 20px;
+    }
+
+    .btn:hover {
+      background-color: #2c5282;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>{{ prediction_text }}</h1>
+
+    {% if "Clean" in traffic_status %}
+      <div class="status low">{{ traffic_status }}</div>
+    {% elif "Moderate" in traffic_status %}
+      <div class="status moderate">{{ traffic_status }}</div>
+    {% else %}
+      <div class="status high">{{ traffic_status }}</div>
+    {% endif %}
+
+    <img src="{{ url_for('static', filename='histo.png') }}" alt="Traffic Histogram">
+    <img src="{{ url_for('static', filename='graphs.png') }}" alt="Traffic Graphs">
+
+    <a href="{{ url_for('root') }}" class="btn">🔁 Predict Again</a>
+  </div>
+</body>
+</html>
